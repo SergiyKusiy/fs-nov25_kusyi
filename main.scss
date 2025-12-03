@@ -1,1 +1,127 @@
+body {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  align-items: center;
+  height: 100vh;
+  @media (max-width: 1024px) {
+    height: auto;
+    margin: 40px 0;
+  }
+}
 
+.people {
+  display: grid;
+  column-gap: 30px;
+  row-gap: 18px;
+  justify-content: center;
+  grid-template-columns: repeat(4, 200px);
+  grid-template-rows: auto;
+
+  @media (min-width: 500px) and (max-width: 1024) {
+    grid-template-columns: repeat(2, 200px);
+  }
+  @media (max-width: 499px) {
+    grid-template-columns: repeat(1, 200px);
+  }
+}
+
+.person {
+  position: relative;
+  width: 220px;
+  height: 250px;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 10px;
+  cursor: pointer;
+
+  transition: transform 1s ease, box-shadow 1s ease, background-color 1s ease;
+}
+
+.person img {
+  transition: border-radius 0.3s ease;
+}
+
+.person:hover {
+  z-index: 10;
+  background-color: #eee;
+  transform: translateY(-6px) scale(1.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.person:hover img {
+  border-radius: 60px;
+}
+
+.extra {
+  opacity: 0;
+  pointer-events: none;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  font-size: 21.6px;
+  z-index: 2;
+  background-color: #eee;
+  transition: opacity 0.25s ease;
+}
+
+.person:hover .extra {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.photo {
+  text-align: center;
+}
+
+img {
+  border-radius: 50%;
+  width: 200px;
+  z-index: 1;
+  margin-top: 12px;
+}
+
+.rank {
+  font-family: Arial;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+
+  position: absolute;
+  text-align: center;
+  right: 24px;
+  top: 96px;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  background-color: #fff;
+  border-radius: 50%;
+  color: #8b0000;
+}
+
+.details {
+  position: relative;
+  text-align: center;
+}
+
+.name {
+  color: #2f4f4f;
+  font-family: Arial;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  margin-bottom: 8px;
+
+  display: flex;
+  justify-content: center;
+}
+
+.sport::after {
+  content: ", $";
+}
+
+.pay::after {
+  content: "M";
+}
