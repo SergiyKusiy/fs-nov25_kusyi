@@ -1,0 +1,130 @@
+body {
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+}
+
+@media (width <= 1024px) {
+  body {
+    height: auto;
+    margin: 40px 0;
+  }
+}
+
+.people {
+  grid-template-rows: auto;
+  grid-template-columns: repeat(4, 200px);
+  justify-content: center;
+  gap: 18px 30px;
+  display: grid;
+}
+
+@media (width >= 500px) and (width <= 1024px) {
+  .people {
+    grid-template-columns: repeat(2, 200px);
+  }
+}
+
+@media (width <= 499px) {
+  .people {
+    grid-template-columns: repeat(1, 200px);
+  }
+}
+
+.person {
+  cursor: pointer;
+  border-radius: 12px 12px 0 0;
+  width: 220px;
+  height: 250px;
+  margin-bottom: 10px;
+  transition: transform 1s, box-shadow 1s, background-color 1s;
+  position: relative;
+}
+
+.person img {
+  transition: border-radius .3s;
+}
+
+.person:hover {
+  z-index: 10;
+  background-color: #eee;
+  transform: translateY(-6px)scale(1.2);
+  box-shadow: 0 10px 25px #0000001f;
+}
+
+.person:hover img {
+  border-radius: 60px;
+}
+
+.extra {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-color: #eee;
+  border-radius: 0 0 12px 12px;
+  width: 100%;
+  min-height: 46px;
+  font-size: 21.6px;
+  transition: opacity .25s;
+}
+
+.person:hover .extra {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.photo {
+  text-align: center;
+}
+
+img {
+  z-index: 1;
+  border-radius: 50%;
+  width: 200px;
+  margin-top: 12px;
+}
+
+.rank {
+  text-align: center;
+  color: #8b0000;
+  background-color: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-family: Arial;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 32px;
+  position: absolute;
+  top: 96px;
+  right: 24px;
+}
+
+.details {
+  text-align: center;
+  position: relative;
+}
+
+.name {
+  color: #2f4f4f;
+  justify-content: center;
+  margin-bottom: 8px;
+  font-family: Arial;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  display: flex;
+}
+
+.sport:after {
+  content: ", $";
+}
+
+.pay:after {
+  content: "M";
+}
+/*# sourceMappingURL=fs-nov25_kusyi.b1276d39.css.map */
